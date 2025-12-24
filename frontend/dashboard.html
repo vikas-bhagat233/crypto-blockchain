@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · CryptoChain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="app-nav">
+    <div class="inner">
+      <div class="brand">CryptoChain</div>
+      <div class="nav-links">
+        <a href="history.html">History</a>
+        <a href="block-explorer.html">Explorer</a>
+        <a href="login.html" onclick="logout(); return false;">Logout</a>
+      </div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="container float">
+      <h2>Dashboard</h2>
+      <div style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="history.html"><button class="ghost">Public History</button></a>
+        <a href="block-explorer.html"><button class="secondary">Block Explorer</button></a>
+        <button onclick="logout()" class="ghost">Logout</button>
+      </div>
+      <p id="wallet"></p>
+      <p id="balance"></p>
+      <div id="msg" class="message"></div>
+
+      <h3>Send Transaction</h3>
+      <input id="to" placeholder="Send to wallet" />
+      <input id="toUsername" placeholder="Or send to username" />
+      <input id="amount" type="number" placeholder="Amount" />
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button onclick="send()">Send</button>
+        <button onclick="mine()" class="secondary">Mine Block</button>
+      </div>
+
+      <pre id="out" style="margin-top:10px"></pre>
+    </div>
+
+    <div class="container">
+      <h3>Transaction History</h3>
+      <input id="historyFilter" placeholder="Filter by address" />
+      <div id="history">
+        <h4>Sent</h4>
+        <ul id="sent"></ul>
+        <h4>Received</h4>
+        <ul id="received"></ul>
+        <h4>Mining Rewards</h4>
+        <ul id="rewards"></ul>
+      </div>
+    </div>
+
+    <div class="container">
+      <h3>Recent Transactions (All)</h3>
+      <ul id="recentDashboard"></ul>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+/*
+  Global Glassmorphism Theme
+  - Background gradient + optional image
+  - Soft glass cards, subtle borders, shadows
+  - Smooth transitions on hover/focus
+*/
+
+:root {
+  --bg-start: #0f172a; /* slate-900 */
+  --bg-end: #020617;   /* slate-950 */
+  --accent: #6C63FF;   /* indigo */
+  --accent-2: #00D4FF; /* cyan */
+  --text: #e5e7eb;     /* slate-200 */
+  --muted: #94a3b8;    /* slate-400 */
+  --glass: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.22);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --radius: 16px;
+  --transition-fast: 200ms cubic-bezier(.2,.8,.2,1);
+  --transition-slow: 500ms cubic-bezier(.2,.8,.2,1);
+  --container-max: 860px;
+}
+
+/* Page background with gradient + optional image overlay (set --bg-image url in body if desired) */
+html, body { height: 100%; }
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(108,99,255,0.35), transparent 60%),
+              radial-gradient(900px 500px at -10% 20%, rgba(0,212,255,0.25), transparent 55%),
+              linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  position: relative;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Optional background image layer (set body[data-bg]="url('...')") */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  filter: saturate(1.2) contrast(1.05) brightness(0.9);
+  pointer-events: none;
+}
+
+/* Top navigation with glass effect */
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(1.2) blur(10px);
+  background: rgba(10, 15, 25, 0.45);
+  border-bottom: 1px solid var(--border);
+}
+.app-nav .inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nav-links { margin-left: auto; display: flex; gap: 10px; }
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.nav-links a:hover { background: rgba(255,255,255,0.06); transform: translateY(-1px); }
+
+/* Layout container */
+.page {
+  max-width: var(--container-max);
+  padding: 24px;
+  margin: 24px auto;
+}
+
+/* Glass card */
+.container {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: saturate(1.2) blur(18px);
+  transition: transform var(--transition-slow), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+.container:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,0.45); border-color: rgba(255,255,255,0.32); }
+.container h2, .container h3, .container h4 { margin: 0 0 12px; }
+.container + .container { margin-top: 18px; }
+
+/* Inputs */
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 6px 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.24);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+input::placeholder { color: var(--muted); }
+input:focus {
+  border-color: rgba(108,99,255,0.6);
+  box-shadow: 0 0 0 6px rgba(108,99,255,0.20);
+  background: rgba(255,255,255,0.08);
+}
+
+/* Buttons */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.24);
+  background: linear-gradient(180deg, rgba(108,99,255,0.6), rgba(108,99,255,0.45));
+  color: #fff;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+}
+button:hover, .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(108,99,255,0.35);
+  border-color: rgba(255,255,255,0.36);
+}
+button:active, .btn:active { transform: translateY(0); }
+button.secondary {
+  background: linear-gradient(180deg, rgba(0,212,255,0.55), rgba(0,212,255,0.38));
+}
+button.ghost {
+  background: rgba(255,255,255,0.06);
+}
+
+/* Links */
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Messages */
+.message { margin-top: 8px; min-height: 20px; font-size: 14px; color: var(--muted); }
+.message.info { color: var(--muted); }
+.message.success { color: #34d399; }
+.message.error { color: #f87171; }
+
+/* Lists */
+ul { list-style: none; padding-left: 0; margin: 0; }
+li {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.16);
+  margin: 6px 0;
+  color: var(--text);
+}
+
+/* History section refinements */
+#history { margin-top: 16px; }
+#history h4 { margin: 10px 0 6px; }
+#history ul { list-style: none; padding-left: 0; }
+#history li { font-size: 13px; color: var(--text); }
+
+/* Block explorer card */
+.block-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: saturate(1.2) blur(14px);
+  margin: 12px 0;
+}
+.block-card strong { color: #c7d2fe; }
+.tx-list { margin-top: 8px; }
+
+/* Responsive */
+@media (min-width: 560px) {
+  .container { padding: 26px; }
+}
+@media (min-width: 900px) {
+  .page { display: grid; grid-template-columns: 1fr; gap: 22px; }
+}
+
+/* Subtle floating animation for hero elements (optional) */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}

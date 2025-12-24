@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login · CryptoChain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="app-nav">
+    <div class="inner">
+      <div class="brand">CryptoChain</div>
+      <div class="nav-links">
+        <a href="signup.html">Signup</a>
+        <a href="block-explorer.html">Explorer</a>
+        <a href="history.html">History</a>
+      </div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="container float">
+      <h2>Login</h2>
+      <input id="user" placeholder="Username" />
+      <input id="pass" type="password" placeholder="Password" />
+      <div id="msg" class="message"></div>
+      <button onclick="login()">Login</button>
+      <p style="margin-top:10px;color:#94a3b8">No account? <a href="signup.html">Signup</a></p>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

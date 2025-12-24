@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Public History · CryptoChain</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="app-nav">
+    <div class="inner">
+      <div class="brand">CryptoChain</div>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="block-explorer.html">Explorer</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+  <main class="page">
+    <div class="container float">
+      <h2>Public Transaction History</h2>
+      <input id="walletInput" placeholder="Enter wallet address" />
+      <button id="loadBtn">Load History</button>
+      <div id="msg" class="message"></div>
+    </div>
+
+    <div class="container">
+      <h3>Sent</h3>
+      <ul id="sent"></ul>
+      <h3>Received</h3>
+      <ul id="received"></ul>
+      <h3>Mining Rewards</h3>
+      <ul id="rewards"></ul>
+    </div>
+
+    <div class="container">
+      <h3>Recent Transactions (All)</h3>
+      <ul id="recent"></ul>
+    </div>
+  </main>
+  <script>
+function setMessage(text, type = "info") {
+  const msgEl = document.getElementById("msg");
+  msgEl.textContent = text;
+  msgEl.className = `message ${type}`;
+}
+function renderList(id, items) {
+  const el = document.getElementById(id);
+  el.innerHTML = '';
+  if (!items || items.length === 0) {
+    const li = document.createElement('li');
+    li.textContent = 'No entries';
+    el.appendChild(li);
+    return;
+  }
+  for (const tx of items) {
+    const li = document.createElement('li');
+    const ts = new Date(tx.timestamp).toLocaleString();
+    const prefix = tx.from ? `${tx.from} → ${tx.to}` : `Reward → ${tx.to}`;
+    const fee = tx.fee ? ` | fee: ${tx.fee}` : '';
+    const conf = typeof tx.confirmations === 'number' ? ` | conf: ${tx.confirmations}` : '';
+    li.textContent = `${ts} | ${prefix} | ${tx.amount}${fee}${conf}`;
+    el.appendChild(li);
+  }
+}
+ async function loadRecent() {
+  try {
+    const res = await fetch('http://localhost:3000/transactions', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const el = document.getElementById('recent');
+    el.innerHTML = '';
+    const wallet = (document.getElementById('walletInput').value || '').trim();
+    const items = (data.transactions || []).filter(tx => {
+      if (!wallet) return true; // if no wallet specified, show all
+      const isRewardToWallet = tx.type === 'reward' && tx.to === wallet;
+      const involvesWallet = tx.from === wallet || tx.to === wallet;
+      return isRewardToWallet || involvesWallet;
+    });
+    if (items.length === 0) {
+      const li = document.createElement('li');
+      li.textContent = 'No entries';
+      el.appendChild(li);
+      return;
+    }
+    for (const tx of items) {
+      const li = document.createElement('li');
+      const ts = new Date(tx.timestamp).toLocaleString();
+      const kind = tx.type === 'reward' ? 'Reward' : 'Transfer';
+      const fee = tx.fee ? ` | fee: ${tx.fee}` : '';
+      li.textContent = `${ts} | [${kind}] ${(tx.from || 'Reward')} → ${tx.to} | ${tx.amount}${fee} | block #${tx.blockIndex}`;
+      el.appendChild(li);
+    }
+  } catch {}
+ }
+async function loadHistoryFor(wallet) {
+  try {
+    const res = await fetch(`http://localhost:3000/history/${wallet}`, { cache: 'no-store' });
+    if (!res.ok) { setMessage('Failed to load history', 'error'); return; }
+    const data = await res.json();
+    renderList('sent', data.sent || []);
+    renderList('received', data.received || []);
+    renderList('rewards', data.rewards || []);
+    setMessage('History loaded', 'success');
+  } catch {
+    setMessage('Error loading history', 'error');
+  }
+}
+
+document.getElementById('loadBtn').onclick = () => {
+  const wallet = (document.getElementById('walletInput').value || '').trim();
+  if (!wallet) { setMessage('Please enter a wallet address', 'error'); return; }
+  loadHistoryFor(wallet);
+  // Refresh recent list with wallet filter
+  loadRecent();
+};
+
+// Initial recent list
+ loadRecent();
+ // Update recent list as wallet input changes
+ document.getElementById('walletInput').addEventListener('input', () => loadRecent());
+  </script>
+</body>
+</html>
